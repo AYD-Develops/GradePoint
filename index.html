@@ -51,6 +51,11 @@
                     Semester History
                 </a>
 
+                <a href="#settings" class="nav-link" data-page="settings">
+                    <span>⚙</span>
+                       Settings
+                </a>
+
             </nav>
 
             <div class="sidebar-footer">
@@ -59,6 +64,24 @@
             </div>
 
         </aside>
+
+        <!-- WELCOME SCREEN -->
+<div id="welcome-screen" class="welcome-screen">
+    <div class="welcome-card">
+        <h1>Welcome to GradePoint 🎓</h1>
+        <p>Your academic journey, all in one place.</p>
+
+        <label for="student-name">What should we call you?</label>
+        <input
+            type="text"
+            id="student-name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+        >
+
+        <button id="get-started">Get Started</button>
+    </div>
+</div>
 
 
         <!-- MAIN CONTENT -->
@@ -72,9 +95,9 @@
                     <p>Welcome to your academic workspace.</p>
                 </div>
 
-                <div class="profile">
-                    <div class="profile-avatar">S</div>
-                    <span>Student</span>
+               <div class="profile">
+                    <div class="profile-avatar" id="profile-avatar">S</div>
+                     <span id="profile-name">Student</span>
                 </div>
 
             </header>
@@ -449,7 +472,7 @@
                                  >
                             </div>
 
-<div id="course-search-results"></div>
+        <div id="course-search-results"></div>
 
                         <div id="semester-history" class="semester-history">
 
@@ -462,6 +485,35 @@
                         </div>
 
                     </section>
+
+                    <!-- SETTINGS PAGE -->
+           <section class="page" id="settings">
+
+            <div class="welcome-section">
+               <h2>Settings</h2>
+               <p>Manage your GradePoint profile.</p>
+            </div>
+
+            <div class="settings-card">
+           <h3>Student Profile</h3>
+           <p>Update the name displayed on your dashboard.</p>
+
+            <label for="settings-name">Student Name</label>
+
+           <input
+            type="text"
+            id="settings-name"
+            placeholder="Enter your name"
+          >
+
+             <button type="button" id="update-name" class="save-btn">
+              Save Changes
+             </button>
+
+             <p id="settings-message"></p>
+        </div>
+
+</section>
 
         </main>
 
@@ -488,6 +540,11 @@
                 <span>◷</span>
                 <small>History</small>
             </a>
+
+            <a href="#settings" class="mobile-link" data-page="settings">
+                <span>⚙</span>
+                <small>Settings</small>
+           </a>
 
         </nav>
 

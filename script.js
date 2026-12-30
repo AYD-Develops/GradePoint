@@ -1222,3 +1222,71 @@ if ("serviceWorker" in navigator) {
             });
     });
 }
+
+// GRADEPOINT STUDENT NAME SETUP
+
+window.addEventListener("DOMContentLoaded", () => {
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const studentNameInput = document.getElementById("student-name");
+    const getStartedBtn = document.getElementById("get-started");
+
+    const profileName = document.getElementById("profile-name");
+    const profileAvatar = document.getElementById("profile-avatar");
+
+    function updateProfile(name) {
+        profileName.textContent = name;
+        profileAvatar.textContent = name.charAt(0).toUpperCase();
+    }
+
+    const savedName = localStorage.getItem("gradePointStudentName");
+
+    if (savedName) {
+        updateProfile(savedName);
+        welcomeScreen.style.display = "none";
+    }
+
+    getStartedBtn.addEventListener("click", () => {
+        const studentName = studentNameInput.value.trim();
+
+        if (studentName === "") {
+            alert("Please enter your name first.");
+            return;
+        }
+
+        localStorage.setItem("gradePointStudentName", studentName);
+
+        updateProfile(studentName);
+        welcomeScreen.style.display = "none";
+    });
+});
+
+// GRADEPOINT SETTINGS
+
+window.addEventListener("DOMContentLoaded", () => {
+    const settingsName = document.getElementById("settings-name");
+    const updateNameBtn = document.getElementById("update-name");
+    const settingsMessage = document.getElementById("settings-message");
+
+    const savedName = localStorage.getItem("gradePointStudentName");
+
+    if (savedName) {
+        settingsName.value = savedName;
+    }
+
+    updateNameBtn.addEventListener("click", () => {
+        const newName = settingsName.value.trim();
+
+        if (newName === "") {
+            settingsMessage.textContent = "Please enter your name.";
+            return;
+        }
+
+        localStorage.setItem("gradePointStudentName", newName);
+
+        document.getElementById("profile-name").textContent = newName;
+        document.getElementById("profile-avatar").textContent =
+            newName.charAt(0).toUpperCase();
+
+        settingsMessage.textContent = "Your name has been updated successfully!";
+    });
+});
