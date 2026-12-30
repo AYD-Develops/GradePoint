@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <title>GradePoint | Academic Tracker</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="description" content="Your personal GPA and CGPA tracker.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- DESKTOP SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">G</div>
+                <h2>GradePoint</h2>
+            </div>
+
+            <p class="nav-heading">MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <span>⌂</span>
+                    Dashboard
+                </a>
+
+                <a href="#calculator" class="nav-link" data-page="calculator">
+                    <span>∑</span>
+                    GPA Calculator
+                </a>
+
+                <a href="#tracker" class="nav-link" data-page="tracker">
+                    <span>▤</span>
+                    CGPA Tracker
+                </a>
+
+                <a href="#history" class="nav-link" data-page="history">
+                    <span>◷</span>
+                    Semester History
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>GradePoint v1.0</p>
+                <span>Your academic companion.</span>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="page-heading">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p>Welcome to your academic workspace.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">S</div>
+                    <span>Student</span>
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome-section">
+                    <h2>Welcome back! 👋</h2>
+                    <p>Here's an overview of your academic performance.</p>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card primary-stat">
+                        <p>Current CGPA</p>
+                        <h2 id="cgpa">0.00</h2>
+                        <span>Out of 5.00</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Latest GPA</p>
+                        <h2 id="gpa">0.00</h2>
+                        <span>Latest semester</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Credit Units</p>
+                        <h2 id="units">0</h2>
+                        <span>Across all semesters</span>
+                    </div>
+
+                </div>
+
+                <!-- ACADEMIC INSIGHTS -->
+ <div class="tracker-panel dashboard-insights">
+
+    <h3>Academic Insights</h3>
+    <p>A quick look at your academic performance.</p>
+
+    <div class="insights-grid">
+
+        <div class="insight-card">
+            <span>🏆 Best Semester</span>
+            <h2 id="best-semester">--</h2>
+            <p id="best-semester-gpa">No records yet</p>
+        </div>
+
+        <div class="insight-card">
+            <span>📚 Total Courses</span>
+            <h2 id="total-courses-insight">0</h2>
+            <p>Courses recorded</p>
+        </div>
+
+        <div class="insight-card">
+            <span>🎯 Academic Standing</span>
+            <h2 id="academic-standing">--</h2>
+            <p>Based on your CGPA</p>
+        </div>
+
+    </div>
+
+</div>
+     <!-- CGPA PERFORMANCE -->
+<div class="tracker-panel performance-panel">
+
+    <h3>CGPA Performance</h3>
+    <p>Your progress towards the maximum CGPA of 5.00.</p>
+
+    <div class="performance-info">
+        <span>Current Progress</span>
+        <strong id="cgpa-percentage">0%</strong>
+    </div>
+
+    <div class="performance-track">
+        <div id="cgpa-progress-fill" class="performance-fill"></div>
+    </div>
+
+</div>
+
+
+                <!-- QUICK ACTIONS -->
+                <div class="section">
+
+                    <h2>Quick Actions</h2>
+
+                    <div class="action-grid">
+
+                        <button class="action-card" data-go="calculator">
+                            <span>＋</span>
+                            <h3>Calculate GPA</h3>
+                            <p>Calculate your semester performance.</p>
+                        </button>
+
+                        <button class="action-card" data-go="tracker">
+                            <span>∑</span>
+                            <h3>Track CGPA</h3>
+                            <p>Monitor your cumulative performance.</p>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT SEMESTERS -->
+                <div class="section">
+
+                    <h2>Recent Semesters</h2>
+
+                 <div id="recent-semesters" class="recent-semesters">
+                    <div class="empty-state">
+                         <div>📚</div>
+                         <h3>No semesters yet</h3>
+                        <p>Your academic records will appear here.</p>
+                    </div>
+                  </div>
+
+                </div>
+
+            </section>
+
+
+           
+<!-- GPA CALCULATOR PAGE -->
+<section class="page" id="calculator">
+
+    <div class="welcome-section">
+        <h2>GPA Calculator</h2>
+        <p>Enter your courses and grades to calculate your GPA.</p>
+    </div>
+
+    <div class="calculator-container">
+
+        <div class="calculator-header">
+            <div>
+                <h3>Course Details</h3>
+                <p>Add your courses for this semester.</p>
+            </div>
+
+            <span class="scale-label">5.0 SCALE</span>
+        </div>
+
+        <div class="semester-field">
+            <label for="semester-name">Semester Name</label>
+            <input
+                type="text"
+                id="semester-name"
+                placeholder="e.g. First Semester"
+                value="First Semester"
+            >
+        </div>
+
+        <div class="course-heading">
+            <span>COURSE CODE</span>
+            <span>COURSE TITLE</span>
+            <span>UNITS</span>
+            <span>GRADE</span>
+            <span>ACTION</span>
+        </div>
+
+        <div id="course-list" class="course-list">
+            <!-- JavaScript will generate course rows here -->
+        </div>
+
+        <button type="button" id="add-course" class="add-course-btn">
+            + Add Another Course
+        </button>
+
+        <div class="calculator-summary">
+
+            <div class="summary-item">
+                <span>Total Courses</span>
+                <strong id="total-courses">0</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Credit Units</span>
+                <strong id="total-units">0</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Total Grade Points</span>
+                <strong id="total-points">0</strong>
+            </div>
+
+        </div>
+
+        <div class="gpa-result">
+
+            <div>
+                <p>YOUR SEMESTER GPA</p>
+                <h2 id="calculated-gpa">0.00</h2>
+                <span id="gpa-status">Add courses to get started</span>
+            </div>
+
+            <div class="result-icon">∑</div>
+
+        </div>
+
+            
+<div class="calculator-buttons">
+    <button type="button" id="save-semester" class="save-btn">
+        Save Semester Results
+    </button>
+
+    <button type="button" id="cancel-edit" class="cancel-edit-btn" hidden>
+        Cancel Editing
+    </button>
+
+    <button type="button" id="reset-calculator" class="reset-btn">
+        Reset Calculator
+    </button>
+</div>
+
+
+       <p id="save-message" class="save-message"></p>
+
+    </div>
+
+</section>
+
+
+
+           <section class="page" id="tracker">
+
+    <div class="welcome-section">
+        <h2>CGPA Tracker</h2>
+        <p>Track your academic progress across semesters.</p>
+    </div>
+
+    <div class="tracker-stats">
+
+        <div class="tracker-stat">
+            <span>Current CGPA</span>
+            <h2 id="tracker-cgpa">0.00</h2>
+            <p>Out of 5.00</p>
+        </div>
+
+        <div class="tracker-stat">
+            <span>Total Semesters</span>
+            <h2 id="tracker-semesters">0</h2>
+            <p>Semesters recorded</p>
+        </div>
+
+        <div class="tracker-stat">
+            <span>Total Credit Units</span>
+            <h2 id="tracker-units">0</h2>
+            <p>Units completed</p>
+        </div>
+
+    </div>
+
+    <div class="tracker-panel">
+        <h3>CGPA Progress</h3>
+        <p>See how your cumulative performance changes over time.</p>
+
+        <div id="tracker-chart" class="tracker-chart">
+            <div class="empty-state">
+                <div>📈</div>
+                <h3>No progress to display</h3>
+                <p>Save a semester to see your chart.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="tracker-panel">
+        <h3>Semester Breakdown</h3>
+        <p>Your academic performance, semester by semester.</p>
+
+        <div id="tracker-breakdown">
+            <div class="empty-state">
+                <p>Your semester records will appear here.</p>
+            </div>
+        </div>
+    </div>
+
+<div class="tracker-panel">
+    <h3>CGPA Goal Planner</h3>
+    <p>Calculate what you need to reach your target CGPA.</p>
+
+    <div class="semester-field">
+        <label for="target-cgpa">Target CGPA</label>
+        <input
+            type="number"
+            id="target-cgpa"
+            min="0"
+            max="5"
+            step="0.01"
+            placeholder="e.g. 4.50"
+        >
+    </div>
+
+    <div class="semester-field">
+        <label for="remaining-units">Remaining Credit Units</label>
+        <input
+            type="number"
+            id="remaining-units"
+            min="1"
+            step="1"
+            placeholder="e.g. 60"
+        >
+    </div>
+
+    <button type="button" id="calculate-goal" class="save-btn">
+        Calculate My Target
+    </button>
+
+    <div id="goal-result"></div>
+</div>
+
+    <!-- SEMESTER COMPARISON -->
+<div class="tracker-panel">
+    <h3>Semester Comparison</h3>
+    <p>Compare your academic performance across two semesters.</p>
+
+    <div class="semester-field">
+        <label for="semester-one">First Semester</label>
+        <select id="semester-one">
+            <option value="">Select a semester</option>
+        </select>
+    </div>
+
+    <div class="semester-field">
+        <label for="semester-two">Second Semester</label>
+        <select id="semester-two">
+            <option value="">Select a semester</option>
+        </select>
+    </div>
+
+    <button type="button" id="compare-semesters" class="save-btn">
+        Compare Semesters
+    </button>
+
+    <div id="comparison-result"></div>
+    <div id="comparison-chart" class="comparison-chart"></div>
+ </div>
+
+
+ </section>
+
+
+                           <!-- HISTORY PAGE -->
+                    <section class="page" id="history">
+
+                        <div class="welcome-section">
+                           <h2>Semester History</h2>
+                           <p>Review your previous academic performance.</p>
+                        </div>
+
+                        <button type="button" id="export-data" class="save-btn">
+                                Export Academic Records
+                          </button>
+
+                          <button type="button" id="import-trigger">
+                            Import Academic Records
+                         </button>
+
+                          <input
+                             type="file"
+                             id="import-file"
+                              hidden
+                            >
+                            <div class="history-search">
+                                  <input
+                                    type="search"
+                                    id="course-search"
+                                  placeholder="Search courses by code or title..."
+                                 >
+                            </div>
+
+<div id="course-search-results"></div>
+
+                        <div id="semester-history" class="semester-history">
+
+                               <div class="empty-state">
+                                 <div>📚</div>
+                                 <h3>No history available</h3>
+                                  <p>Your saved semesters will appear here.</p>
+                               </div>
+
+                        </div>
+
+                    </section>
+
+        </main>
+
+
+        <!-- MOBILE BOTTOM NAVIGATION -->
+        <nav class="mobile-nav">
+
+            <a href="#dashboard" class="mobile-link active" data-page="dashboard">
+                <span>⌂</span>
+                <small>Home</small>
+            </a>
+
+            <a href="#calculator" class="mobile-link" data-page="calculator">
+                <span>∑</span>
+                <small>GPA</small>
+            </a>
+
+            <a href="#tracker" class="mobile-link" data-page="tracker">
+                <span>▤</span>
+                <small>CGPA</small>
+            </a>
+
+            <a href="#history" class="mobile-link" data-page="history">
+                <span>◷</span>
+                <small>History</small>
+            </a>
+
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
