@@ -1,4 +1,4 @@
-const CACHE_NAME = "gradepoint-v1";
+const CACHE_NAME = "gradepoint-v2";
 
 const FILES_TO_CACHE = [
     "./",
